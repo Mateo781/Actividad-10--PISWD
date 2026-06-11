@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Reportes PDF</title>
+    <!-- Incluir la librería jsPDF desde CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- Enlace a la hoja de estilos -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Importar fuente moderna de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Encabezado principal solicitado -->
+        <header class="main-header">
+            <img src="logo rac (1).png" alt="RAC Logo" class="logo">
+            <h1>Actividad 10 - Generación de Reportes PDF (jsPDF)</h1>
+        </header>
+        
+        <!-- Tarjeta tipo dashboard -->
+        <main class="card">
+            <h2 class="card-title">Nuevo Registro Técnico</h2>
+            
+            <form id="reportForm" novalidate>
+                <!-- Campo: Nombre del Operador -->
+                <div class="form-group">
+                    <label for="operador">Nombre del Operador/Alumno</label>
+                    <input type="text" id="operador" name="operador" placeholder="Ej. Juan Pérez" required>
+                    <span class="error-message" id="operadorError">Este campo es requerido.</span>
+                </div>
+                
+                <!-- Campo: Detalle o Descripción -->
+                <div class="form-group">
+                    <label for="detalle">Detalle o Descripción del Registro</label>
+                    <textarea id="detalle" name="detalle" rows="4" placeholder="Describa los detalles técnicos aquí..." required></textarea>
+                    <span class="error-message" id="detalleError">Este campo es requerido.</span>
+                </div>
+                
+                <!-- Alerta amigable en caso de campos vacíos -->
+                <div class="alert" id="generalAlert" style="display: none;">
+                    Por favor, completa todos los campos para generar el reporte.
+                </div>
+
+                <!-- Botón de envío -->
+                <button type="submit" class="btn-submit" id="generateBtn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Generar PDF
+                </button>
+            </form>
+        </main>
+    </div>
+    
+    <!-- Enlace al script principal -->
+    <script src="script.js"></script>
+</body>
+</html>

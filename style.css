@@ -1,0 +1,201 @@
+/* Variables de color y diseño general - Tema Oscuro (Estética RAC) */
+:root {
+    --primary-color: #ea580c;       /* Naranja primario (del logo) */
+    --primary-hover: #c2410c;       /* Naranja oscuro para hover */
+    --bg-color: #0f172a;            /* Fondo gris muy oscuro */
+    --text-color: #f8fafc;          /* Texto principal blanco */
+    --text-muted: #94a3b8;          /* Texto secundario */
+    --card-bg: #1e293b;             /* Fondo de la tarjeta */
+    --border-color: #334155;        /* Color de bordes */
+    --error-color: #ef4444;         /* Rojo para errores */
+    --error-bg: #450a0a;            /* Fondo oscuro para alertas de error */
+    --focus-ring: rgba(234, 88, 12, 0.3);
+}
+
+/* Reseteo básico de márgenes y padding */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Contenedor principal */
+.container {
+    width: 100%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Estilos del encabezado principal */
+.main-header {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    height: 80px;
+    object-fit: contain;
+    filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.5));
+}
+
+.main-header h1 {
+    font-size: 1.5rem;
+    color: var(--text-color);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Tarjeta estilo dashboard */
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 40px;
+    /* Sombras suaves y modernas para dark mode */
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-title {
+    font-size: 1.25rem;
+    margin-bottom: 24px;
+    color: var(--primary-color);
+    font-weight: 600;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 12px;
+}
+
+/* Grupos de formulario */
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+/* Campos de entrada */
+input, textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: #0f172a;
+    color: var(--text-color);
+}
+
+input::placeholder, textarea::placeholder {
+    color: var(--text-muted);
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+    background-color: #020617;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Mensajes y estados de error */
+.error-message {
+    color: #fca5a5;
+    font-size: 0.75rem;
+    margin-top: 6px;
+    display: none;
+    font-weight: 500;
+}
+
+.input-error {
+    border-color: var(--error-color);
+    background-color: var(--error-bg);
+}
+
+.input-error:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+    border-color: var(--error-color);
+}
+
+/* Alerta amigable */
+.alert {
+    background-color: var(--error-bg);
+    border-left: 4px solid var(--error-color);
+    color: #fca5a5;
+    padding: 12px 16px;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+/* Botón principal */
+.btn-submit {
+    width: 100%;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 14px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 6px -1px rgba(234, 88, 12, 0.2);
+}
+
+/* Animaciones hover en botones */
+.btn-submit:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(234, 88, 12, 0.3);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.icon {
+    margin-right: 4px;
+}
+
+/* Diseño Responsive */
+@media (max-width: 640px) {
+    .card {
+        padding: 24px;
+    }
+    
+    .main-header h1 {
+        font-size: 1.25rem;
+    }
+}
